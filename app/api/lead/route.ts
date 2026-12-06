@@ -29,6 +29,7 @@ export async function POST(request: Request) {
     email,
     listIds: [listId],
     updateEnabled: true,
+    emailBlacklisted: false,
   };
   const attributes = {
     PROFILO: leadProfiles.find((item) => item.id === profile)?.label,
