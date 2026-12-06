@@ -78,10 +78,8 @@ export default function CookiePolicyPage() {
               <h2>Lista d’attesa dell’edizione {NEXT_EDITION_YEAR}</h2>
               <p className="mt-2">
                 Se ti iscrivi alla lista, {site.organizer} usa il tuo indirizzo
-                email e il profilo che scegli (partecipante, mentor o giudice,
-                sponsor o partner) solo per inviarti aggiornamenti su Startup
-                Weekend Savona {NEXT_EDITION_YEAR}: date, apertura dei biglietti e
-                call per mentor e partner. Brevo gestisce la lista per nostro
+                email solo per inviarti aggiornamenti su Startup Weekend Savona{" "}
+                {NEXT_EDITION_YEAR}: date e apertura dei biglietti. Brevo gestisce la lista per nostro
                 conto. Puoi cancellarti in qualsiasi momento dal link in fondo a
                 ogni email o scrivendo a{" "}
                 <a href={`mailto:${site.email}`} className="text-blue hover:underline">

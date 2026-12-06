@@ -1,15 +1,12 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import { trackPixel, useConsent } from "@/lib/meta-pixel";
 import {
   LEAD_CTA_LABEL,
   LEAD_HREF,
   LEAD_ID,
-  LEAD_PROFILE_EVENT,
   NEXT_EDITION_YEAR,
-  leadProfiles,
-  type LeadProfile,
 } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 import { ArrowIcon } from "./ui";
@@ -25,7 +22,6 @@ export function LeadForm({
   tone?: "light" | "dark";
   className?: string;
 }) {
-  const [profile, setProfile] = useState<LeadProfile>("partecipante");
   const [pending, setPending] = useState(false);
   const [outcome, setOutcome] = useState<"saved" | "preview">();
   const [error, setError] = useState("");
@@ -33,15 +29,6 @@ export function LeadForm({
   const detailId = useId();
   const consent = useConsent();
   const dark = tone === "dark";
-
-  useEffect(() => {
-    const onProfile = (event: Event) => {
-      const next = (event as CustomEvent<LeadProfile>).detail;
-      if (leadProfiles.some((item) => item.id === next)) setProfile(next);
-    };
-    window.addEventListener(LEAD_PROFILE_EVENT, onProfile);
-    return () => window.removeEventListener(LEAD_PROFILE_EVENT, onProfile);
-  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -54,7 +41,7 @@ export function LeadForm({
       const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, profile }),
+        body: JSON.stringify({ email }),
       });
       if (!response.ok) {
         setError(response.status === 400 ? "Inserisci un indirizzo email valido." : SUBMIT_ERROR);
@@ -76,7 +63,7 @@ export function LeadForm({
     setOutcome(preview ? "preview" : "saved");
     if (!preview) {
       if (consent === "granted") trackPixel("Lead");
-      window.umami?.track("lead-2027", { position, profile });
+      window.umami?.track("lead-2027", { position });
     }
   }
 
@@ -104,37 +91,7 @@ export function LeadForm({
 
   return (
     <form onSubmit={submit} className={cn("w-full max-w-xl", className)}>
-      <fieldset>
-        <legend className={cn("text-xs font-semibold tracking-[0.2em] uppercase", dark ? "text-white/60" : "text-muted")}>
-          Come vuoi esserci?
-        </legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {leadProfiles.map((item) => (
-            <label
-              key={item.id}
-              className={cn(
-                "cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue",
-                profile === item.id
-                  ? "border-blue bg-blue text-ink"
-                  : dark
-                    ? "border-white/20 text-white/80 hover:border-blue"
-                    : "border-line text-ink hover:border-blue",
-              )}
-            >
-              <input
-                type="radio"
-                name="profile"
-                value={item.id}
-                checked={profile === item.id}
-                onChange={() => setProfile(item.id)}
-                className="sr-only"
-              />
-              {item.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-2 sm:flex-row">
         <label htmlFor={emailId} className="sr-only">
           Indirizzo email
         </label>
@@ -167,8 +124,8 @@ export function LeadForm({
         </button>
       </div>
       <p id={detailId} className={cn("mt-3 text-xs leading-relaxed", dark ? "text-white/60" : "text-muted")}>
-        Ti avvisiamo prima di tutti su date, apertura dei biglietti early bird e
-        call per mentor e partner. Niente spam, ti cancelli quando vuoi.{" "}
+        Ti avvisiamo prima di tutti su date e apertura dei biglietti early bird.
+        Niente spam, ti cancelli quando vuoi.{" "}
         <a href="/cookie-policy#lista-2027" className="underline underline-offset-2">
           Privacy
         </a>
@@ -177,33 +134,6 @@ export function LeadForm({
         {error ? <p className="mt-2 font-medium">{error}</p> : null}
       </div>
     </form>
-  );
-}
-
-export function LeadProfileLink({
-  profile,
-  position,
-  className,
-  children,
-}: {
-  profile: LeadProfile;
-  position: string;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <a
-      href={LEAD_HREF}
-      className={className}
-      data-umami-event="lead-link"
-      data-umami-event-position={position}
-      data-umami-event-profile={profile}
-      onClick={() =>
-        window.dispatchEvent(new CustomEvent(LEAD_PROFILE_EVENT, { detail: profile }))
-      }
-    >
-      {children}
-    </a>
   );
 }
 

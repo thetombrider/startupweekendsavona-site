@@ -981,7 +981,7 @@ export const comingSoonFaqs = [
   {
     question: "Posso fare il mentor, il giudice o lo sponsor?",
     answer:
-      "Sì. Lascia la tua email scegliendo “Mentor o giudice” o “Sponsor o partner” e ti ricontattiamo mentre costruiamo l’edizione 2027. Oppure scrivici a info@startupweekendsavona.com.",
+      "Sì. Scrivici a info@startupweekendsavona.com: ti ricontattiamo mentre costruiamo l’edizione 2027.",
   },
 ];
 export const aboutCopy = sharedAbout;

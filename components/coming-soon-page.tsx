@@ -6,8 +6,9 @@ import {
   edition2025,
   edition2026,
   pastEditions,
+  site,
 } from "@/lib/content";
-import { LEAD_ID, NEXT_EDITION_YEAR, type LeadProfile } from "@/lib/leads";
+import { LEAD_HREF, LEAD_ID, NEXT_EDITION_YEAR } from "@/lib/leads";
 import {
   Alumni,
   HowItWorks,
@@ -18,42 +19,44 @@ import {
   ValueProps,
 } from "./event-page";
 import { Faq } from "./faq";
-import {
-  LeadForm,
-  LeadProfileLink,
-  LegacyAnchorRedirect,
-  StickyLeadBar,
-} from "./lead-form";
+import { LeadForm, LegacyAnchorRedirect, StickyLeadBar } from "./lead-form";
 import { ArrowIcon, Container, SectionHeading } from "./ui";
 import { YouTubeFacade } from "./youtube-facade";
 
+const mailto = (subject: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+
 const roles: {
-  profile: LeadProfile;
+  id: string;
+  href: string;
   eyebrow: string;
   title: string;
   body: string;
   cta: string;
 }[] = [
   {
-    profile: "partecipante",
+    id: "partecipante",
+    href: LEAD_HREF,
     eyebrow: "Partecipanti",
     title: "Vivi le 54 ore",
     body: "Studenti, sviluppatori, designer, professionisti: ricevi per primo le date e il lotto di biglietti più conveniente.",
     cta: "Avvisami all’apertura",
   },
   {
-    profile: "mentor",
+    id: "mentor",
+    href: mailto(`Mentor o giudice ${NEXT_EDITION_YEAR}`),
     eyebrow: "Mentor e giudici",
     title: "Metti a disposizione la tua esperienza",
     body: "Founder, investitori ed esperti: affianca i team durante il weekend o siedi in giuria al pitch finale.",
-    cta: "Candidati come mentor",
+    cta: "Scrivici",
   },
   {
-    profile: "sponsor",
+    id: "sponsor",
+    href: mailto(`Sponsor o partner ${NEXT_EDITION_YEAR}`),
     eyebrow: "Sponsor e partner",
     title: "Sostieni l’ecosistema di Savona",
     body: "Aziende ed enti: dai visibilità al tuo brand, offri un premio e incontra i talenti del territorio.",
-    cta: "Diventa partner",
+    cta: "Scrivici",
   },
 ];
 
@@ -260,12 +263,12 @@ function Roles() {
       <SectionHeading
         eyebrow={`Edizione ${NEXT_EDITION_YEAR}`}
         title="Costruisci il prossimo weekend con noi"
-        body="Stiamo cercando partecipanti, mentor, giudici e partner. Scegli come vuoi esserci e ti ricontattiamo."
+        body="Entra in lista come partecipante, oppure scrivici se vuoi esserci come mentor, giudice o partner."
       />
       <Container className="mt-14 grid gap-5 md:grid-cols-3">
         {roles.map((role, i) => (
           <article
-            key={role.profile}
+            key={role.id}
             className={
               i === 0
                 ? "flex flex-col rounded-[1.75rem] bg-blue p-7 text-ink"
@@ -293,9 +296,11 @@ function Roles() {
             >
               {role.body}
             </p>
-            <LeadProfileLink
-              profile={role.profile}
-              position="roles"
+            <a
+              href={role.href}
+              data-umami-event={role.id === "partecipante" ? "lead-link" : "contact-email"}
+              data-umami-event-position="roles"
+              data-umami-event-role={role.id}
               className={
                 i === 0
                   ? "mt-auto inline-flex items-center gap-2 self-start pt-6 text-sm font-semibold text-ink hover:underline"
@@ -304,7 +309,7 @@ function Roles() {
             >
               {role.cta}
               <ArrowIcon />
-            </LeadProfileLink>
+            </a>
           </article>
         ))}
       </Container>
