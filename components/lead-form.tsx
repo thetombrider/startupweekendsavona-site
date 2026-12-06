@@ -5,6 +5,7 @@ import { trackPixel, useConsent } from "@/lib/meta-pixel";
 import {
   LEAD_CTA_LABEL,
   LEAD_HREF,
+  LEAD_ID,
   LEAD_PROFILE_EVENT,
   NEXT_EDITION_YEAR,
   leadProfiles,
@@ -253,4 +254,19 @@ export function StickyLeadBar() {
       </div>
     </div>
   );
+}
+
+const ARCHIVED_2026_SECTIONS = ["about", "agenda", "people", "premi"];
+
+export function LegacyAnchorRedirect() {
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (ARCHIVED_2026_SECTIONS.includes(id)) {
+      window.location.replace(`/edizioni/2026#${id}`);
+    } else if (id === "biglietti") {
+      window.history.replaceState(null, "", LEAD_HREF);
+      document.getElementById(LEAD_ID)?.scrollIntoView();
+    }
+  }, []);
+  return null;
 }

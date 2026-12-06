@@ -18,7 +18,12 @@ import {
   ValueProps,
 } from "./event-page";
 import { Faq } from "./faq";
-import { LeadForm, LeadProfileLink, StickyLeadBar } from "./lead-form";
+import {
+  LeadForm,
+  LeadProfileLink,
+  LegacyAnchorRedirect,
+  StickyLeadBar,
+} from "./lead-form";
 import { ArrowIcon, Container, SectionHeading } from "./ui";
 import { YouTubeFacade } from "./youtube-facade";
 
@@ -78,6 +83,7 @@ export function ComingSoonPage() {
       </section>
       <FinalCta />
       <StickyLeadBar />
+      <LegacyAnchorRedirect />
     </main>
   );
 }
