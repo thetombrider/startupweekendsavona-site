@@ -4,8 +4,8 @@ The home page form (`components/lead-form.tsx`) posts `{ email }` to [`/api/lead
 
 ## Setup
 
-1. In [Brevo → Contacts → Lists](https://my.brevo.com/lists), create a list (e.g. "SWS 2027 – lista d'attesa") and note its ID.
-2. In Vercel, add `BREVO_LEADS_LIST_ID=<id>` to the Production environment (`BREVO_API_KEY` is already there). Redeploy.
+1. The 2027 list in [Brevo → Contacts → Lists](https://my.brevo.com/lists) has ID **49**.
+2. In Vercel, add `BREVO_LEADS_LIST_ID=49` to the Production environment (`BREVO_API_KEY` is already there). Redeploy.
 3. Optional: create an automation "Contact added to list" → welcome email.
 
 ## Preview locally
