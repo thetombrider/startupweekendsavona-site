@@ -961,7 +961,7 @@ export const comingSoonFaqs = [
   {
     question: "Quando si terrà l’edizione 2027?",
     answer:
-      "Stiamo definendo date e programma. Chi è in lista le riceve per primo, insieme all’apertura dei biglietti early bird, i più convenienti.",
+      "Stiamo definendo date e programma. Chi è in lista le riceve per primo, insieme all’apertura dei biglietti.",
   },
   {
     question: "Cos’è Startup Weekend?",

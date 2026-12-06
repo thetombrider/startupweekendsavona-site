@@ -39,7 +39,7 @@ const roles: {
     href: LEAD_HREF,
     eyebrow: "Partecipanti",
     title: "Vivi le 54 ore",
-    body: "Studenti, sviluppatori, designer, professionisti: ricevi per primo le date e il lotto di biglietti più conveniente.",
+    body: "Studenti, sviluppatori, designer, professionisti: ricevi per primo le date e l’apertura dei biglietti.",
     cta: "Avvisami all’apertura",
   },
   {
@@ -113,7 +113,7 @@ function Hero() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             54 ore per trasformare un’idea in startup alla Fortezza del Priamar.
             Stiamo preparando la quarta edizione: entra in lista e sarai il
-            primo a sapere date e apertura dei biglietti early bird.
+            primo a sapere date e apertura dei biglietti.
           </p>
           <div
             id={LEAD_ID}

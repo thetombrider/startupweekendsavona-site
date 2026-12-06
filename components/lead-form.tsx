@@ -79,7 +79,7 @@ export function LeadForm({
           <span aria-hidden="true">✓</span>
           <span>
             Sei in lista! Ti scriviamo appena apriamo l’edizione {NEXT_EDITION_YEAR}:
-            date, biglietti early bird e novità, prima di tutti.
+            date, biglietti e novità, prima di tutti.
           </span>
         </p>
         {outcome === "preview" ? (
@@ -124,7 +124,7 @@ export function LeadForm({
         </button>
       </div>
       <p id={detailId} className={cn("mt-3 text-xs leading-relaxed", dark ? "text-white/60" : "text-muted")}>
-        Ti avvisiamo prima di tutti su date e apertura dei biglietti early bird.
+        Ti avvisiamo prima di tutti su date e apertura dei biglietti.
         Niente spam, ti cancelli quando vuoi.{" "}
         <a href="/cookie-policy#lista-2027" className="underline underline-offset-2">
           Privacy

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: {
     absolute: `Startup Weekend Savona ${NEXT_EDITION_YEAR} — Entra in lista`,
   },
-  description: `Startup Weekend Savona torna nel ${NEXT_EDITION_YEAR}: 54 ore per trasformare un’idea in startup alla Fortezza del Priamar. Lascia la tua email e ricevi per primo date e biglietti early bird.`,
+  description: `Startup Weekend Savona torna nel ${NEXT_EDITION_YEAR}: 54 ore per trasformare un’idea in startup alla Fortezza del Priamar. Lascia la tua email e ricevi per primo date e apertura dei biglietti.`,
 };
 
 const organizationJsonLd = {
