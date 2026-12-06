@@ -4,18 +4,18 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ArrowIcon, Container } from "@/components/ui";
-import { edition2026, pastEditions } from "@/lib/content";
+import { pastEditions } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Edizioni passate",
   description:
-    "Archivio di Startup Weekend Savona: giuria, mentori, premi, agenda e sponsor delle edizioni 2025 e 2024.",
+    "Archivio di Startup Weekend Savona: giuria, mentori, premi, agenda e sponsor delle edizioni 2026, 2025 e 2024.",
 };
 
 export default function EditionsIndexPage() {
   return (
     <>
-      <SiteHeader edition={edition2026} />
+      <SiteHeader />
       <main className="bg-paper pt-28 pb-24">
         <Container>
           <p className="text-xs tracking-[0.28em] text-blue uppercase">Archivio</p>
@@ -23,11 +23,11 @@ export default function EditionsIndexPage() {
             Edizioni passate
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">
-            Stessa struttura dell’edizione in corso: agenda, giuria, mentors,
-            premi, sponsor e FAQ, con tutti i nomi e i materiali di allora.
+            Agenda, giuria, mentors, premi, sponsor e FAQ di ogni edizione, con
+            tutti i nomi e i materiali di allora.
           </p>
 
-          <div className="mt-14 grid gap-8 lg:grid-cols-2">
+          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {pastEditions.map((edition) => (
               <Link
                 key={edition.year}
@@ -40,7 +40,7 @@ export default function EditionsIndexPage() {
                     alt={`Startup Weekend Savona ${edition.year}`}
                     fill
                     className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
                   <p className="absolute bottom-4 left-5 font-display text-3xl font-semibold text-white">
@@ -67,7 +67,7 @@ export default function EditionsIndexPage() {
           </div>
         </Container>
       </main>
-      <SiteFooter edition={edition2026} />
+      <SiteFooter />
     </>
   );
 }

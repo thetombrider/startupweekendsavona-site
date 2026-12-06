@@ -1,4 +1,5 @@
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
+import { isValidEmail } from "@/lib/email";
+
 const BREVO_LIST_ID = 45;
 
 export async function POST(request: Request) {
@@ -9,7 +10,7 @@ export async function POST(request: Request) {
 
   const body = await request.json().catch(() => null);
   const email = typeof body?.email === "string" ? body.email.trim() : "";
-  if (email.length > 254 || !EMAIL_PATTERN.test(email)) {
+  if (!isValidEmail(email)) {
     return Response.json({ error: "invalid_email" }, { status: 400 });
   }
 

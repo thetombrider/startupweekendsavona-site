@@ -1,38 +1,29 @@
-import { EventPage } from "@/components/event-page";
+import type { Metadata } from "next";
+import { ComingSoonPage } from "@/components/coming-soon-page";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { edition2026, site } from "@/lib/content";
+import { site } from "@/lib/content";
+import { NEXT_EDITION_YEAR } from "@/lib/leads";
 
-const eventJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Event",
-  name: `Techstars Startup Weekend Savona ${edition2026.year}`,
-  description: site.description,
-  startDate: edition2026.startAt,
-  endDate: "2026-12-06T21:00:00+01:00",
-  eventStatus: "https://schema.org/EventScheduled",
-  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-  inLanguage: "it",
-  url: site.url,
-  image: [`${site.url}${edition2026.heroImage}`],
-  isAccessibleForFree: false,
-  location: {
-    "@type": "Place",
-    name: "Fortezza del Priamar",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Corso Giuseppe Mazzini, 1",
-      postalCode: "17100",
-      addressLocality: "Savona",
-      addressRegion: "SV",
-      addressCountry: "IT",
-    },
+export const metadata: Metadata = {
+  title: {
+    absolute: `Startup Weekend Savona ${NEXT_EDITION_YEAR} — Entra in lista`,
   },
-  organizer: {
+  description: `Startup Weekend Savona torna nel ${NEXT_EDITION_YEAR}: 54 ore per trasformare un’idea in startup alla Fortezza del Priamar. Lascia la tua email e ricevi per primo date e biglietti early bird.`,
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  logo: `${site.url}/images/brand/icon.png`,
+  sameAs: [site.instagram, site.linkedin],
+  parentOrganization: {
     "@type": "Organization",
     name: site.organizer,
     url: site.organizerUrl,
-    email: site.email,
   },
 };
 
@@ -42,12 +33,12 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(eventJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <SiteHeader edition={edition2026} overlay />
-      <EventPage edition={edition2026} />
-      <SiteFooter edition={edition2026} />
+      <SiteHeader overlay />
+      <ComingSoonPage />
+      <SiteFooter />
       <div className="h-20 bg-ink sm:hidden" aria-hidden="true" />
     </>
   );

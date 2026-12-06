@@ -2,8 +2,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { edition2026 } from "@/lib/content";
+import { NEXT_EDITION_YEAR } from "@/lib/leads";
 
-export const alt = `Startup Weekend Savona ${edition2026.year} · ${edition2026.datesLabel} · ${edition2026.venue}`;
+export const alt = `Startup Weekend Savona torna nel ${NEXT_EDITION_YEAR} · ${edition2026.venue}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -48,10 +49,10 @@ export default async function Image() {
         >
             <img alt="" src={logoSrc} width={350} height={120} style={{ marginBottom: 36, objectFit: "contain", alignSelf: "flex-start" }} />
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.02, letterSpacing: -2 }}>
-            {edition2026.headline}
+            {`Startup Weekend Savona torna nel ${NEXT_EDITION_YEAR}`}
           </div>
           <div style={{ display: "flex", marginTop: 28, fontSize: 34, color: "#27a8e0" }}>
-            {`${edition2026.datesLabel} · ${edition2026.venue}`}
+            {`54 ore dall’idea alla startup · ${edition2026.venue}`}
           </div>
         </div>
       </div>
