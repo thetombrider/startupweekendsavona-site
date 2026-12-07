@@ -6,7 +6,7 @@ import type {
   SponsorGroup,
   TicketTier,
 } from "./types";
-import { TICKET_DISCOUNT_LABEL } from "./ticket-interest";
+import { LEAD_CTA_LABEL } from "./leads";
 import { formatPrice, formatTierDate, type TierView } from "./tickets";
 
 export const site = {
@@ -47,10 +47,10 @@ export const valueProps = [
 ];
 
 export const stats = [
-  { value: "3ª", label: "Edizione a Savona" },
-  { value: "80+", label: "Partecipanti nelle edizioni passate" },
+  { value: "3", label: "Edizioni a Savona" },
+  { value: "80+", label: "Partecipanti nelle prime due edizioni" },
   { value: "54", label: "Ore dall’idea al pitch" },
-  { value: "50", label: "Posti disponibili" },
+  { value: "1", label: "Startup nata qui, oggi sul mercato" },
 ];
 
 export const techstarsNetworkNote =
@@ -383,17 +383,16 @@ const facilitator2024: Person = {
 
 export const edition2026: Edition = {
   year: 2026,
-  slug: "/",
-  isCurrent: true,
-  kicker: "Learn. Network. Startup.",
-  headline: "Realizza la tua startup in 54 ore",
-  lead: "54 ore per trasformare un’idea in startup, insieme a sviluppatori, designer, mentor e investitori.",
+  slug: "/edizioni/2026",
+  isCurrent: false,
+  kicker: "Edizione 2026",
+  headline: "La terza edizione alla Fortezza del Priamar",
   datesLabel: "4–6 dicembre 2026",
   datesShort: "4-5-6 Dicembre 2026",
   venue: "Fortezza del Priamar, Savona",
   startAt: "2026-12-04T18:00:00+01:00",
   tickets: tickets2026,
-  ticketLabel: TICKET_DISCOUNT_LABEL,
+  ticketLabel: LEAD_CTA_LABEL,
   brochureUrl,
   mapUrl,
   heroImage: "/images/gallery/hero-2026.jpg",
@@ -534,7 +533,6 @@ export const edition2026: Edition = {
       ],
     },
   ],
-  prizesNote: "Altri premi in arrivo.",
   agenda: agenda2026,
   sponsorGroups: [
     group("Global Sponsors", globalSponsors),
@@ -581,7 +579,7 @@ export const edition2025: Edition = {
   datesShort: "5-6-7 Dicembre 2025",
   venue: "Fortezza del Priamar, Savona",
   startAt: "2025-12-05T18:00:00+01:00",
-  ticketLabel: "Scopri l’edizione 2026",
+  ticketLabel: LEAD_CTA_LABEL,
   brochureUrl,
   mapUrl,
   heroImage: "/images/gallery/g1.jpg",
@@ -772,7 +770,7 @@ export const edition2024: Edition = {
   datesShort: "6-7-8 Dicembre 2024",
   venue: "Fortezza del Priamar, Savona",
   startAt: "2024-12-06T18:00:00+01:00",
-  ticketLabel: "Scopri l’edizione 2026",
+  ticketLabel: LEAD_CTA_LABEL,
   brochureUrl,
   mapUrl,
   heroImage: "/images/gallery/hero.jpg",
@@ -957,5 +955,33 @@ export const edition2024: Edition = {
 };
 
 export const editions = [edition2026, edition2025, edition2024];
-export const pastEditions = [edition2025, edition2024];
+export const pastEditions = [edition2026, edition2025, edition2024];
+
+export const comingSoonFaqs = [
+  {
+    question: "Quando si terrà l’edizione 2027?",
+    answer:
+      "Stiamo definendo date e programma. Chi è in lista le riceve per primo, insieme all’apertura dei biglietti.",
+  },
+  {
+    question: "Cos’è Startup Weekend?",
+    answer:
+      "Un evento di 54 ore, dal venerdì sera alla domenica, in cui si passa da un’idea a una startup: si forma un team, si valida il problema con il metodo Lean Startup, si costruisce un prototipo e si presenta il progetto a una giuria. È il format di Techstars, presente in oltre 150 paesi.",
+  },
+  {
+    question: "Devo avere un’idea o un team?",
+    answer:
+      "No. Puoi presentare un’idea il venerdì sera oppure unirti al team di qualcun altro. Ci si iscrive singolarmente e i team si formano durante l’evento.",
+  },
+  {
+    question: "Chi può partecipare?",
+    answer:
+      "Studenti, sviluppatori, designer, professionisti e curiosi. Non serve esperienza da imprenditore: conta la voglia di mettersi in gioco per un weekend.",
+  },
+  {
+    question: "Posso fare il mentor, il giudice o lo sponsor?",
+    answer:
+      "Sì. Scrivici a info@startupweekendsavona.com: ti ricontattiamo mentre costruiamo l’edizione 2027.",
+  },
+];
 export const aboutCopy = sharedAbout;

@@ -6,6 +6,7 @@ import { pastEditions, site } from "@/lib/content";
 import type { Edition } from "@/lib/types";
 import { Logo } from "./logo";
 import { ArrowIcon, ButtonLink } from "./ui";
+import { LEAD_CTA_LABEL, LEAD_HREF, NEXT_EDITION_YEAR } from "@/lib/leads";
 import { TICKET_DISCOUNT_SHORT_LABEL, TICKET_INTEREST_HREF } from "@/lib/ticket-interest";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +14,7 @@ export function SiteHeader({
   edition,
   overlay = false,
 }: {
-  edition: Edition;
+  edition?: Edition;
   overlay?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -34,20 +35,31 @@ export function SiteHeader({
     };
   }, [open]);
 
-  const links = [
-    { href: `${edition.slug === "/" ? "" : edition.slug}#about`, label: "L’evento" },
-    { href: `${edition.slug === "/" ? "" : edition.slug}#agenda`, label: "Agenda" },
-    { href: `${edition.slug === "/" ? "" : edition.slug}#people`, label: "Mentor" },
-    { href: `${edition.slug === "/" ? "" : edition.slug}#premi`, label: "Premi" },
-    { href: `${edition.slug === "/" ? "" : edition.slug}#faq`, label: "FAQ" },
-    ...(edition.isCurrent && edition.tickets
-      ? [{ href: "#biglietti", label: "Prezzi" }]
-      : []),
-  ];
+  const base = edition && edition.slug !== "/" ? edition.slug : "";
+  const links = edition
+    ? [
+        { href: `${base}#about`, label: "L’evento" },
+        { href: `${base}#agenda`, label: "Agenda" },
+        { href: `${base}#people`, label: "Mentor" },
+        { href: `${base}#premi`, label: "Premi" },
+        { href: `${base}#faq`, label: "FAQ" },
+        ...(edition.isCurrent && edition.tickets
+          ? [{ href: "#biglietti", label: "Prezzi" }]
+          : []),
+      ]
+    : [
+        { href: "/#format", label: "Il format" },
+        { href: "/#storia", label: "La storia" },
+        { href: "/#partecipa", label: "Partecipa" },
+        { href: "/#faq", label: "FAQ" },
+      ];
 
+  const isCurrent = !!edition?.isCurrent;
   const onLight = overlay && !scrolled && !open;
-  const ctaHref = edition.isCurrent ? TICKET_INTEREST_HREF : "/";
-  const ctaLabel = edition.isCurrent ? TICKET_DISCOUNT_SHORT_LABEL : "Edizione 2026";
+  const ctaHref = isCurrent ? TICKET_INTEREST_HREF : LEAD_HREF;
+  const ctaLabel = isCurrent ? TICKET_DISCOUNT_SHORT_LABEL : LEAD_CTA_LABEL;
+  const ctaShortLabel = isCurrent ? "Compra −10%" : "Avvisami";
+  const ctaEvent = isCurrent ? "ticket-interest-link" : "lead-link";
 
   return (
     <header
@@ -104,7 +116,7 @@ export function SiteHeader({
                     href="/"
                     className="block rounded-xl px-3 py-2 text-paper hover:bg-white/5"
                   >
-                    2026 · in corso
+                    {NEXT_EDITION_YEAR} · in arrivo
                   </Link>
                   {pastEditions.map((item) => (
                     <Link
@@ -126,15 +138,11 @@ export function SiteHeader({
             href={ctaHref}
             variant="accent"
             className="min-h-10 shrink-0 whitespace-nowrap !px-3 !py-1.5 !text-xs !leading-tight !text-ink lg:min-h-0 lg:!px-4 lg:!py-2 lg:!text-sm"
-            trackEvent={edition.isCurrent ? "ticket-interest-link" : undefined}
+            trackEvent={ctaEvent}
             trackPosition="header"
           >
-            {edition.isCurrent ? (
-              <>
-                <span className="lg:hidden">Compra −10%</span>
-                <span className="hidden lg:inline">{ctaLabel}</span>
-              </>
-            ) : ctaLabel}
+            <span className="lg:hidden">{ctaShortLabel}</span>
+            <span className="hidden lg:inline">{ctaLabel}</span>
             <ArrowIcon className="hidden shrink-0 lg:block" />
           </ButtonLink>
           <button
@@ -199,7 +207,7 @@ export function SiteHeader({
               href={ctaHref}
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-semibold tracking-wide text-ink hover:bg-blue-deep"
-              data-umami-event={edition.isCurrent ? "ticket-interest-link" : undefined}
+              data-umami-event={ctaEvent}
               data-umami-event-position="mobile-menu"
             >
               {ctaLabel}

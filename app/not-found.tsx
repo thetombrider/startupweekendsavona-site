@@ -13,7 +13,7 @@ export default function NotFound() {
           Questa pagina non esiste.
         </h1>
         <p className="mt-3 text-white/60">
-          Torna all’edizione 2026 di Startup Weekend Savona.
+          Torna alla home di Startup Weekend Savona.
         </p>
         <Link
           href="/"

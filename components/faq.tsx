@@ -2,12 +2,18 @@
 
 import { useState } from "react";
 import { faqs } from "@/lib/content";
-import { getTicketState } from "@/lib/tickets";
+import { getTicketState, type TierView } from "@/lib/tickets";
 import type { TicketTier } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
 
-export function Faq({ tiers }: { tiers?: TicketTier[] }) {
+type FaqItem = {
+  question: string;
+  answer: string;
+  promoAnswer?: (current: TierView, next: TierView) => string;
+};
+
+export function Faq({ tiers, items = faqs }: { tiers?: TicketTier[]; items?: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const now = useNow();
   const { current, next } = getTicketState(tiers ?? [], now);
@@ -18,7 +24,7 @@ export function Faq({ tiers }: { tiers?: TicketTier[] }) {
 
   return (
     <div className="mx-auto max-w-3xl divide-y divide-line rounded-3xl border border-line bg-white/50">
-      {faqs.map((item, index) => {
+      {items.map((item, index) => {
         const isOpen = open === index;
         return (
           <div key={item.question}>
@@ -41,7 +47,7 @@ export function Faq({ tiers }: { tiers?: TicketTier[] }) {
             </button>
             {isOpen ? (
               <p className="whitespace-pre-line px-6 pb-6 text-sm leading-relaxed text-muted sm:text-base">
-                {promo && "promoAnswer" in item && item.promoAnswer
+                {promo && item.promoAnswer
                   ? item.promoAnswer(promo.current, promo.next)
                   : item.answer}
               </p>

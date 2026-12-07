@@ -3,7 +3,8 @@ import { CookiePreferencesButton } from "@/components/cookie-consent";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Container } from "@/components/ui";
-import { edition2026, site } from "@/lib/content";
+import { site } from "@/lib/content";
+import { NEXT_EDITION_YEAR } from "@/lib/leads";
 
 export const metadata: Metadata = {
   title: "Privacy e cookie",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function CookiePolicyPage() {
   return (
     <>
-      <SiteHeader edition={edition2026} />
+      <SiteHeader />
       <main className="bg-paper pt-28 pb-24">
         <Container className="max-w-3xl">
           <p className="text-xs tracking-[0.28em] text-blue uppercase">Privacy</p>
@@ -48,7 +49,7 @@ export default function CookiePolicyPage() {
                 Se accetti, carichiamo il Meta Pixel di Meta Platforms Ireland
                 Ltd. Imposta cookie come <code>_fbp</code> e ci permette di
                 misurare l’efficacia delle campagne su Facebook e Instagram
-                (visite e richieste del codice sconto). Meta tratta questi dati secondo la propria{" "}
+                (visite, richieste del codice sconto e iscrizioni alla lista). Meta tratta questi dati secondo la propria{" "}
                 <a
                   href="https://www.facebook.com/privacy/policy/"
                   className="text-blue hover:underline"
@@ -73,6 +74,20 @@ export default function CookiePolicyPage() {
                 . Lasciare la tua email non equivale a prenotare un biglietto.
               </p>
             </section>
+            <section id="lista-2027">
+              <h2>Lista d’attesa dell’edizione {NEXT_EDITION_YEAR}</h2>
+              <p className="mt-2">
+                Se ti iscrivi alla lista, {site.organizer} usa il tuo indirizzo
+                email solo per inviarti aggiornamenti su Startup Weekend Savona{" "}
+                {NEXT_EDITION_YEAR}: date e apertura dei biglietti. Brevo gestisce la lista per nostro
+                conto. Puoi cancellarti in qualsiasi momento dal link in fondo a
+                ogni email o scrivendo a{" "}
+                <a href={`mailto:${site.email}`} className="text-blue hover:underline">
+                  {site.email}
+                </a>
+                .
+              </p>
+            </section>
             <section>
               <h2>Servizi di terze parti</h2>
               <p className="mt-2">
@@ -90,7 +105,7 @@ export default function CookiePolicyPage() {
           </div>
         </Container>
       </main>
-      <SiteFooter edition={edition2026} />
+      <SiteFooter />
     </>
   );
 }

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { pastEditions, site } from "@/lib/content";
 import type { Edition } from "@/lib/types";
+import { NEXT_EDITION_YEAR } from "@/lib/leads";
 import { CookiePreferencesButton } from "./cookie-consent";
 import { Logo } from "./logo";
 import { Container } from "./ui";
 
-export function SiteFooter({ edition }: { edition: Edition }) {
+export function SiteFooter({ edition }: { edition?: Edition }) {
   return (
     <footer className="bg-ink text-paper">
       <Container className="grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr]">
@@ -56,9 +57,9 @@ export function SiteFooter({ edition }: { edition: Edition }) {
                 Edizione {item.year}
               </Link>
             ))}
-            {!edition.isCurrent ? (
+            {edition && !edition.isCurrent ? (
               <Link href="/" className="text-blue">
-                Torna all’edizione 2026
+                Edizione {NEXT_EDITION_YEAR} · in arrivo
               </Link>
             ) : null}
           </div>
@@ -72,7 +73,7 @@ export function SiteFooter({ edition }: { edition: Edition }) {
               Privacy e cookie
             </Link>
             <CookiePreferencesButton className="hover:text-paper" />
-            <span>{edition.venue}</span>
+            <span>{edition?.venue ?? "Fortezza del Priamar, Savona"}</span>
           </div>
         </Container>
       </div>

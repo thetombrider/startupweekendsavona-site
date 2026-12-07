@@ -12,6 +12,7 @@ import {
   techstarsNetworkNote,
   valueProps,
 } from "@/lib/content";
+import { LEAD_HREF, NEXT_EDITION_YEAR } from "@/lib/leads";
 import { TICKET_INTEREST_ID } from "@/lib/ticket-interest";
 import type { Edition, Person, TicketTier } from "@/lib/types";
 import { Agenda } from "./agenda";
@@ -162,14 +163,19 @@ function HeroActions({ edition }: { edition: Edition }) {
 
 function EditionLink({ edition }: { edition: Edition }) {
   return (
-    <ButtonLink href="/" variant="accent">
+    <ButtonLink
+      href={LEAD_HREF}
+      variant="accent"
+      trackEvent="lead-link"
+      trackPosition={`edition-${edition.year}`}
+    >
       {edition.ticketLabel}
       <ArrowIcon />
     </ButtonLink>
   );
 }
 
-function Marquee() {
+export function Marquee() {
   const items = [
     "Idee",
     "Team",
@@ -259,7 +265,7 @@ function About({ edition }: { edition: Edition }) {
   );
 }
 
-function ValueProps() {
+export function ValueProps() {
   return (
     <section className="pb-8">
       <Container className="grid gap-4 md:grid-cols-2">
@@ -284,7 +290,7 @@ function ValueProps() {
   );
 }
 
-function StatsBand() {
+export function StatsBand() {
   return (
     <section className="mt-20 bg-ink py-14 text-paper">
       <Container className="grid grid-cols-2 gap-8 lg:grid-cols-4">
@@ -306,7 +312,7 @@ function StatsBand() {
   );
 }
 
-function HowItWorks() {
+export function HowItWorks() {
   return (
     <section id="come-funziona" className="scroll-mt-24 py-24 sm:py-32">
       <SectionHeading
@@ -339,7 +345,7 @@ function HowItWorks() {
   );
 }
 
-function Alumni() {
+export function Alumni() {
   return (
     <section className="pb-24 sm:pb-32">
       <Container>
@@ -424,7 +430,7 @@ const pressDateFormatter = new Intl.DateTimeFormat("it-IT", {
   year: "numeric",
 });
 
-function Press() {
+export function Press() {
   return (
     <section id="stampa" className="scroll-mt-24 pb-24">
       <SectionHeading eyebrow="Rassegna stampa" title="Parlano di noi" />
@@ -517,7 +523,7 @@ function PeopleSection({ edition }: { edition: Edition }) {
           title="Giuria e mentor"
           body={
             edition.peopleComingSoon
-              ? "I nomi dell’edizione 2026 saranno annunciati a breve. Intanto, il palco della Fortezza si sta riempiendo."
+              ? `I nomi dell’edizione ${edition.year} saranno annunciati a breve. Intanto, il palco della Fortezza si sta riempiendo.`
               : "Founder, investor e operator che ti spingono a validare in fretta, e a pitchare ancora meglio."
           }
         />
@@ -710,8 +716,12 @@ function Moments({ edition }: { edition: Edition }) {
   return (
     <section className="py-24 sm:py-32">
       <SectionHeading
-        eyebrow="Le edizioni passate"
-        title="Due edizioni, 80+ persone, una startup sul mercato"
+        eyebrow={edition.isCurrent ? "Le edizioni passate" : "Atmosfera"}
+        title={
+          edition.isCurrent
+            ? "Due edizioni, 80+ persone, una startup sul mercato"
+            : `I momenti dell’edizione ${edition.year}`
+        }
         body="Studenti, sviluppatori, designer e professionisti: c’è chi arriva con un’idea e chi senza."
       />
       <Container className="mt-12 grid gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,12fr)]">
@@ -850,13 +860,16 @@ function PastEditionRecap({ edition }: { edition: Edition }) {
   );
 }
 
-function Sponsors({ edition }: { edition: Edition }) {
+export function Sponsors({
+  edition,
+  title = "Chi rende possibile il weekend",
+}: {
+  edition: Edition;
+  title?: string;
+}) {
   return (
     <section id="sponsor" className="bg-white py-24">
-      <SectionHeading
-        eyebrow="Ecosistema"
-        title="Chi rende possibile il weekend"
-      />
+      <SectionHeading eyebrow="Ecosistema" title={title} />
       <Container className="mt-14 space-y-14">
         {edition.sponsorGroups
           .filter((group) => !group.comingSoon && group.sponsors.length > 0)
@@ -911,7 +924,7 @@ function FinalCta({ edition }: { edition: Edition }) {
           <h2 className="font-display mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
             {edition.isCurrent
               ? "Porta un’idea. Esci con una startup."
-              : "La prossima edizione è nel 2026."}
+              : `La prossima edizione è nel ${NEXT_EDITION_YEAR}.`}
           </h2>
           <div className="mt-8">
             {edition.isCurrent ? <TicketInterest position="final-cta" /> : <EditionLink edition={edition} />}
