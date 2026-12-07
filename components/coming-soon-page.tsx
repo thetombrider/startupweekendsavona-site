@@ -206,8 +206,9 @@ function History() {
             <div>
               <p className="font-display text-3xl font-semibold">{NEXT_EDITION_YEAR}</p>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-                La quarta edizione è in preparazione. Date, giuria e premi in
-                arrivo: chi è in lista li scopre per primo.
+                Startup Weekend torna nel {NEXT_EDITION_YEAR}: iscriviti alla wait
+                list per essere il primo a saperlo e ottenere i biglietti a un
+                prezzo speciale.
               </p>
             </div>
             <a
